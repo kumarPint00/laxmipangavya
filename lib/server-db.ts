@@ -2,7 +2,7 @@ import "server-only";
 import { cookies } from "next/headers";
 import { createHmac } from "node:crypto";
 import type { Entry,Kind } from "./cms-types";
-export function configured(){return !!(process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY && process.env.SUPABASE_ANON_KEY)}
+export function configured(){return !!(process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY && process.env.SUPABASE_ANON_KEY && process.env.RATE_LIMIT_SECRET)}
 export function env(name:string){const value=process.env[name];if(!value)throw new Error("Service not configured");return value;}
 export async function supa(path:string, init:RequestInit={}, auth?:string){
  const key=env("SUPABASE_SERVICE_ROLE_KEY");

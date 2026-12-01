@@ -8,7 +8,7 @@ export async function POST(req:Request){
  if(!await limit(req,"enquiry",8))return NextResponse.json({error:"Too many requests. Please try later."},{status:429});
  const b=await req.json();const get=(key:string,max:number)=>typeof b[key]==="string"?b[key].trim().slice(0,max):"";
  const name=get("name",120),email=get("email",254),phone=get("phone",32),subject=get("subject",160).replace(/[\r\n]/g," "),message=get("message",3000);
- if(!name||!message||(!email&&!phone)||(email&&!emailPattern.test(email))||(phone&&!/^\+?[0-9 ()-]{7,32}$/.test(phone)))return NextResponse.json({error:"Provide a name, valid contact details and message."},{status:400});
+ if(b.consent!==true||!name||!message||(!email&&!phone)||(email&&!emailPattern.test(email))||(phone&&!/^\+?[0-9 ()-]{7,32}$/.test(phone)))return NextResponse.json({error:"Provide consent, a name, valid contact details and message."},{status:400});
  const record={name,email:email||null,phone:phone||null,subject:subject||"General enquiry",message};
  await supa("/rest/v1/enquiries",{method:"POST",body:JSON.stringify(record)});
  if(process.env.EMAIL_USER&&process.env.EMAIL_PASS&&process.env.EMAIL_TO){

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { published } from "@/lib/server-db";
 export const dynamic="force-dynamic";
-export const metadata={title:"Products | Lakshmi Panchagavya"};
+import {pageMetadata} from "@/lib/seo";
+export async function generateMetadata(){return pageMetadata("/products","Products | Lakshmi Panchagavya","Browse published products and contact the clinic for availability.")}
 export default async function Products(){const rows=await published("products").catch(()=>[]);return <main className="min-h-screen bg-amber-50 p-6 md:p-12 text-amber-950"><nav className="flex flex-wrap gap-6 mb-10"><Link href="/">Home</Link><Link href="/about">About</Link><Link href="/testimonials">Testimonials</Link><Link href="/contact">Contact</Link></nav><h1 className="text-4xl font-bold mb-4">Panchagavya Products</h1><p className="mb-8">Contact the clinic for availability and guidance.</p>{!rows.length&&<p>Product catalogue is not available online yet. <Link className="underline" href="/contact">Contact us</Link>.</p>}<div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{rows.map(p=><article key={p.id} className="bg-white rounded-xl border border-amber-200 p-5">{p.image_url&&<img src={p.image_url} alt={p.title} className="w-full h-56 object-cover rounded-lg"/>}<h2 className="text-xl font-bold my-3">{p.title}</h2><p className="whitespace-pre-line">{p.description}</p><Link className="inline-block rounded-lg bg-amber-900 text-white px-5 py-3 mt-4" href="/contact">Enquire</Link></article>)}</div></main>}

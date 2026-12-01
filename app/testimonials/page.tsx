@@ -1,4 +1,5 @@
 import Link from "next/link";import {published} from "@/lib/server-db";
 export const dynamic="force-dynamic";
-export const metadata={title:"Customer experiences | Lakshmi Panchagavya"};
+import {pageMetadata} from "@/lib/seo";
+export async function generateMetadata(){return pageMetadata("/testimonials","Customer experiences | Lakshmi Panchagavya","Read approved customer experiences. Individual experiences vary.")}
 export default async function Testimonials(){const rows=await published("testimonials").catch(()=>[]);return <main className="min-h-screen bg-amber-50 text-amber-950 p-8"><Link href="/" className="underline">Home</Link><h1 className="text-4xl font-bold my-8">Customer experiences</h1><p className="mb-6">Individual experiences vary and do not establish treatment effectiveness.</p>{!rows.length&&<p>Verified customer experiences will be published here.</p>}<div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">{rows.map(r=><article key={r.id} className="bg-white border border-amber-200 rounded-xl p-6"><h2 className="font-bold">{r.title}</h2><p className="whitespace-pre-line mt-3">{r.description}</p></article>)}</div><Link className="inline-block mt-8 underline" href="/contact">Contact the clinic</Link></main>}

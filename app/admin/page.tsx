@@ -4,6 +4,7 @@ import Link from "next/link";
 import {kinds,labels,type Kind} from "@/lib/cms-types";
 type Row=Record<string,unknown>;
 const tabs=["dashboard",...kinds,"enquiries","subscribers","admins"];
+const fields:Record<string,string[]>={contact:["phone","whatsapp","email","address","hours"],seo:["path","keywords"],products:["category"],testimonials:["source","consent"]};
 const empty={id:"",title:"",description:"",image_url:"",data:"{}",published:false,sort_order:0};
 export default function AdminPage(){
  const [user,setUser]=useState<Row|null>(null),[ready,setReady]=useState(false),[configured,setConfigured]=useState(true),[tab,setTab]=useState("dashboard"),[rows,setRows]=useState<Row[]>([]),[counts,setCounts]=useState<Row>({}),[form,setForm]=useState(empty),[notice,setNotice]=useState(""),[busy,setBusy]=useState(false),[adminId,setAdminId]=useState(""),[role,setRole]=useState("editor");
@@ -27,6 +28,7 @@ export default function AdminPage(){
  <label className="block">Description<textarea className={input} maxLength={10000} rows={4} value={form.description} onChange={e=>setForm({...form,description:e.target.value})}/></label>
  <label className="block">Image URL<input className={input} value={form.image_url} onChange={e=>setForm({...form,image_url:e.target.value})}/></label>
  <label className="block">Upload image<input type="file" accept="image/jpeg,image/png,image/webp,image/gif" onChange={async e=>{const f=e.target.files?.[0];if(!f)return;setBusy(true);try{const data=new FormData();data.append("file",f);const r=await fetch("/api/admin/media",{method:"POST",body:data});const d=await r.json();if(!r.ok)throw Error(d.error);setForm(old=>({...old,image_url:d.url}));setNotice("Image uploaded; save the record.")}catch(e){setNotice(e instanceof Error?e.message:"Upload failed")}finally{setBusy(false)}}}/></label>
+ {(fields[tab]||[]).map(key=><label key={key} className="block capitalize">{key}<input className={input} placeholder={key==="path"?"/products":key} value={(()=>{try{return String(JSON.parse(form.data)[key]||"")}catch{return ""}})()} onChange={e=>{let data:Record<string,unknown>={};try{data=JSON.parse(form.data)}catch{};setForm({...form,data:JSON.stringify({...data,[key]:e.target.value},null,2)})}}/></label>)}
  <label className="block">Additional fields (JSON)<textarea className={input} rows={3} value={form.data} onChange={e=>setForm({...form,data:e.target.value})}/></label>
  <label className="block">Display order<input type="number" className={input} value={form.sort_order} onChange={e=>setForm({...form,sort_order:Number(e.target.value)})}/></label>
  <label className="flex gap-2"><input type="checkbox" checked={form.published} onChange={e=>setForm({...form,published:e.target.checked})}/>Published (verify content and consent first)</label>
