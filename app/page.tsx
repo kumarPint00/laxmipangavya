@@ -31,6 +31,7 @@ export default function Home() {
             <li><Link href="#benefits" className="hover:text-amber-600 transition-colors">Benefits</Link></li>
             <li><Link href="/testimonials" className="hover:text-amber-600 transition-colors">Testimonials</Link></li>
             <li><Link href="/about" className="hover:text-amber-600 transition-colors">About</Link></li>
+<li><Link href="/products" className="hover:text-amber-600">Products</Link></li>
             <li><Link href="/contact" className="hover:text-amber-600 transition-colors">Contact</Link></li>
           </ul>
 
@@ -116,8 +117,6 @@ export default function Home() {
               <div className="rounded-2xl h-96 lg:h-[500px] overflow-hidden shadow-2xl">
                 <img src={banner?.image_url || "/product.jpeg"} alt="Panchagavya remedies - Lakshmi Panchagavya" className="w-full h-full object-cover transform rotate-3 hover:rotate-0 transition-transform duration-500" />
               </div>
-            </div>
-              
             </div>
           </div>
         </div>
