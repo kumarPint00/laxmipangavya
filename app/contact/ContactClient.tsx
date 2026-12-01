@@ -43,7 +43,7 @@ export default function ContactPage() {
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify({...formData,consent:true}),
+        body: JSON.stringify({...formData,consent:new FormData(e.currentTarget as HTMLFormElement).get("consent")==="on"}),
       });
 
       const data = await response.json();
@@ -75,8 +75,7 @@ export default function ContactPage() {
   };
 
   const handleAppointmentChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
-    setAppointmentData({ ...appointmentData,
-          consent:true, [e.target.name]: e.target.value });
+    setAppointmentData({ ...appointmentData, [e.target.name]: e.target.value });
   };
 
   const handleCallbackChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
@@ -96,6 +95,7 @@ export default function ContactPage() {
         },
         body: JSON.stringify({
           ...appointmentData,
+          consent:new FormData(e.currentTarget as HTMLFormElement).get("consent")==="on",
           subject: 'Appointment Booking Request',
           message: `Appointment Details:\nDate: ${appointmentData.date}\nTime: ${appointmentData.time}\nReason: ${appointmentData.reason}`
         }),
@@ -138,7 +138,7 @@ export default function ContactPage() {
         },
         body: JSON.stringify({
           name: callbackData.name,
-          consent:true,
+          consent:new FormData(e.currentTarget as HTMLFormElement).get("consent")==="on",
           phone: callbackData.phone,
           email: '',
           subject: 'Callback Request',
