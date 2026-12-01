@@ -2,10 +2,13 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { testimonials } from "./data/testimonials";
+import EnquiryForm from "./components/EnquiryForm";
+import ContentSections, { useContent } from "./components/ContentSections";
 
 export default function Home() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const content=useContent();
+  const banner=content.banners?.[0];
 
 
   return (
@@ -74,13 +77,13 @@ export default function Home() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div className="space-y-6">
               <div className="inline-block bg-amber-900 text-white px-4 py-2 rounded-full text-sm font-semibold">
-                ✨ Hyderabad's Trusted Ayurvedic Clinic - 4.8★ Rating
+                Ayurvedic wellness in Hyderabad
               </div>
               <h2 className="text-5xl lg:text-6xl font-bold text-amber-900 leading-tight">
-                Expert Naadi Diagnosis & Ayurvedic Healing
+                {banner?.title || "Naadi Parikshan & Ayurvedic Wellness"}
               </h2>
               <p className="text-xl text-amber-800 leading-relaxed">
-                Experience authentic Ayurvedic treatment with Dr. Lakshmi (MD), specialist in Pulse (Naadi) Diagnosis. Located in Kukatpally, Hyderabad - offering traditional Panchagavya remedies and personalized treatments for holistic wellness.
+                {banner?.description || "Explore traditional Panchagavya and Ayurvedic wellness services in Kukatpally, Hyderabad."}
               </p>
               <div className="flex gap-4 flex-wrap">
                 <Link href="/contact#appointment" className="bg-green-900 text-white px-8 py-4 rounded-lg font-semibold hover:bg-green-800 transition-all transform hover:scale-105 shadow-lg">
@@ -94,12 +97,12 @@ export default function Home() {
               {/* Stats */}
               <div className="grid grid-cols-3 gap-6 pt-8">
                 <div className="text-center">
-                  <div className="text-3xl font-bold text-amber-900">184+</div>
-                  <div className="text-sm text-amber-700">Google Reviews</div>
+                  <div className="text-3xl font-bold text-amber-900">Clinic</div>
+                  <div className="text-sm text-amber-700">Information</div>
                 </div>
                 <div className="text-center">
-                  <div className="text-3xl font-bold text-amber-900">4.8★</div>
-                  <div className="text-sm text-amber-700">Average Rating</div>
+                  <div className="text-3xl font-bold text-amber-900">Wellness</div>
+                  <div className="text-sm text-amber-700">Services</div>
                 </div>
                 <div className="text-center">
                   <div className="text-3xl font-bold text-amber-900">Expert</div>
@@ -111,239 +114,20 @@ export default function Home() {
             {/* Hero Image */}
             <div className="relative">
               <div className="rounded-2xl h-96 lg:h-[500px] overflow-hidden shadow-2xl">
-                <img src="/product.jpeg" alt="Panchagavya remedies - Lakshmi Panchagavya" className="w-full h-full object-cover transform rotate-3 hover:rotate-0 transition-transform duration-500" />
+                <img src={banner?.image_url || "/product.jpeg"} alt="Panchagavya remedies - Lakshmi Panchagavya" className="w-full h-full object-cover transform rotate-3 hover:rotate-0 transition-transform duration-500" />
               </div>
-              <div className="absolute -bottom-6 -left-6 bg-white rounded-xl p-4 shadow-lg">
-                <div className="flex items-center gap-3">
-                  <div className="text-3xl">⭐</div>
-                  <div>
-                    <div className="font-bold text-amber-900">4.9/5 Rating</div>
-                    <div className="text-sm text-amber-700">From 2000+ Reviews</div>
-                  </div>
-                </div>
-              </div>
+            </div>
+              
             </div>
           </div>
         </div>
       </section>
 
-      {/* Key Features from Flyer - 100% Natural Treatment */}
-      <section className="py-16 px-6 bg-gradient-to-r from-green-900 to-emerald-900 text-white">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-12">
-            <h3 className="text-4xl md:text-5xl font-bold mb-4">🌿 "An Elixir of Life"</h3>
-            <p className="text-xl text-green-100 max-w-3xl mx-auto mb-6">
-              A Vedic Treatment practice and a Divine Solution to cure diseases through the by-products from our great Indian Humped Cow
-            </p>
-            <div className="inline-block bg-white text-green-900 px-8 py-4 rounded-2xl font-bold text-2xl shadow-2xl">
-              OUR MEDICINES ARE 100% NATURAL
-            </div>
-          </div>
-
-          {/* Three Pillars */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
-            <div className="bg-white/10 backdrop-blur p-6 rounded-xl text-center border-2 border-white/20">
-              <div className="text-5xl mb-3">⭐</div>
-              <h4 className="text-2xl font-bold mb-2">NO TEST</h4>
-            </div>
-            <div className="bg-white/10 backdrop-blur p-6 rounded-xl text-center border-2 border-white/20">
-              <div className="text-5xl mb-3">⭐</div>
-              <h4 className="text-2xl font-bold mb-2">NO SURGERY</h4>
-            </div>
-            <div className="bg-white/10 backdrop-blur p-6 rounded-xl text-center border-2 border-white/20">
-              <div className="text-5xl mb-3">⭐</div>
-              <h4 className="text-2xl font-bold mb-2">NO OPERATION</h4>
-            </div>
-          </div>
-
-          {/* Naadi Parikshan */}
-          <div className="bg-amber-50 text-amber-900 p-8 rounded-2xl shadow-xl">
-            <div className="text-center">
-              <h4 className="text-3xl font-bold mb-4">🫱 Naadi Parikshan (Pulse Diagnosis)</h4>
-              <p className="text-lg max-w-3xl mx-auto">
-                A holistic analysis of your health status by checking your pulse. Determines Vata, Pitta, Kapha balance to provide personalized treatment.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Conditions Treated Section */}
-      <section className="py-20 px-6 bg-white">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-12">
-            <div className="inline-block bg-red-100 text-red-900 px-6 py-3 rounded-full text-lg font-bold mb-6">
-              Permanent Solution / Remedy for:
-            </div>
-            <h3 className="text-4xl md:text-5xl font-bold text-amber-900 mb-4">Conditions We Treat</h3>
-            <p className="text-xl text-amber-700 max-w-2xl mx-auto">
-              Natural, effective treatments for a wide range of health conditions
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {[
-              { name: "Menstrual Problems", icon: "🌸" },
-              { name: "Iron Deficiency", icon: "💊" },
-              { name: "Acidity", icon: "🔥" },
-              { name: "Gastric Problems", icon: "🫃" },
-              { name: "Indigestion", icon: "🍽️" },
-              { name: "Hair Fall / Bald Head", icon: "💇" },
-              { name: "Arthritis / Joint Pains", icon: "🦴" },
-              { name: "Depression", icon: "🧠" },
-              { name: "Thyroid, Sinus / Asthma", icon: "🫁" },
-              { name: "Paralysis", icon: "♿" },
-              { name: "Sexual Issues", icon: "❤️" },
-              { name: "Infertility", icon: "👶" },
-              { name: "Nervous Disorders", icon: "⚡" },
-              { name: "Diabetes", icon: "🩸" },
-              { name: "Blood Pressure", icon: "💓" },
-              { name: "Obesity", icon: "⚖️" },
-              { name: "PCOD", icon: "🌺" },
-              { name: "Skin Allergy / Fairness", icon: "✨" },
-              { name: "Pigmentation", icon: "🎨" },
-              { name: "Piles", icon: "💢" },
-              { name: "Kidney Stones / Infection", icon: "🫘" },
-              { name: "Rheumatoid Arthritis (RA)", icon: "🦵" },
-              { name: "Joint Pain", icon: "🤕" }
-            ].map((condition, idx) => (
-              <div 
-                key={idx} 
-                className="flex items-center gap-3 bg-gradient-to-r from-amber-50 to-orange-50 p-4 rounded-lg border-2 border-amber-200 hover:border-amber-400 hover:shadow-lg transition-all"
-              >
-                <div className="text-3xl">{condition.icon}</div>
-                <div className="font-semibold text-amber-900">{condition.name}</div>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-12 text-center">
-            <div className="inline-block bg-gradient-to-r from-amber-900 to-orange-900 text-white px-8 py-4 rounded-2xl text-xl font-bold shadow-xl">
-              🌿 EAT NATURAL - LIVE HEALTHY 🌿
-            </div>
-            <p className="mt-6 text-lg text-amber-800 max-w-2xl mx-auto">
-              All kinds of diseases are treated here with our remedies. No surgery or reports needed.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Featured Testimonials (homepage excerpts) */}
-      <section className="py-16 px-6 bg-amber-50">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-8">
-            <h3 className="text-4xl font-bold text-amber-900 mb-2">What Our Customers Say — 3 of them</h3>
-            <p className="text-lg text-amber-700">Short excerpts from our recent patients (includes review #5)</p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {[testimonials[0], testimonials[1], testimonials[4]].map((t, i) => (
-              <div key={i} className="bg-white p-6 rounded-xl border border-amber-200">
-                <div className="flex items-center gap-3 mb-3">
-                  <div className="text-3xl">{t.avatar}</div>
-                  <div>
-                    <div className="font-bold text-amber-900">{t.name}</div>
-                    <div className="text-sm text-amber-700">{t.location}</div>
-                  </div>
-                </div>
-                <p className="text-amber-800 italic">{"" + (t.text.length > 140 ? t.text.slice(0, 137) + '...' : t.text)}</p>
-                <div className="mt-4 text-sm text-amber-600">— {t.date}</div>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-6 text-center">
-            <Link href="/testimonials" className="inline-block bg-amber-900 text-white px-6 py-3 rounded-lg shadow-lg">Read All Testimonials</Link>
-          </div>
-        </div>
-      </section>
-
-      {/* Remedies section removed as requested */}
-
-      {/* Benefits Section */}
-      <section id="benefits" className="py-20 px-6 bg-white">"
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16">
-            <h3 className="text-5xl font-bold text-amber-900 mb-4">Why Ayurveda?</h3>
-            <p className="text-xl text-amber-700">Experience holistic wellness the natural way</p>
-          </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {[
-              { icon: "🌱", title: "100% Natural", desc: "No synthetic chemicals or preservatives" },
-              { icon: "🔬", title: "Lab Tested", desc: "Quality certified and scientifically validated" },
-              { icon: "🏛️", title: "Ancient Wisdom", desc: "5000+ years of proven Ayurvedic knowledge" },
-              { icon: "🌍", title: "Eco-Friendly", desc: "Sustainable and environmentally conscious" },
-              { icon: "💚", title: "No Side Effects", desc: "Safe for long-term use and all ages" },
-              { icon: "🎯", title: "Targeted Solutions", desc: "Specific remedies for specific conditions" },
-              { icon: "👨‍⚕️", title: "Expert Approved", desc: "Recommended by Ayurvedic practitioners" },
-              { icon: "⚡", title: "Fast Results", desc: "Visible improvements within weeks" }
-            ].map((benefit, idx) => (
-              <div key={idx} className="bg-white p-6 rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 text-center">
-                <div className="text-5xl mb-4">{benefit.icon}</div>
-                <h4 className="text-lg font-bold text-amber-900 mb-2">{benefit.title}</h4>
-                <p className="text-sm text-amber-700">{benefit.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Testimonials Section */}
-      <section id="testimonials" className="py-20 px-6 bg-white">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16">
-            <div className="inline-block bg-amber-100 text-amber-900 px-4 py-2 rounded-full text-sm font-semibold mb-4">
-              Testimonials
-            </div>
-            <h3 className="text-5xl font-bold text-amber-900 mb-4">What Our Customers Say</h3>
-            <p className="text-xl text-amber-700">Real experiences from real people</p>
-          </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {[
-              {
-                name: "Priya Sharma",
-                location: "Mumbai",
-                rating: 5,
-                text: "The Panchgavya Ghee has been a game-changer for my family's health. Pure quality and authentic taste!",
-                avatar: "👩"
-              },
-              {
-                name: "Rajesh Kumar",
-                location: "Delhi",
-                rating: 5,
-                text: "I've been using their herbal supplements for 6 months. My immunity has improved significantly!",
-                avatar: "👨"
-              },
-              {
-                name: "Anita Desai",
-                location: "Bangalore",
-                rating: 5,
-                text: "Excellent remedies! The therapeutic oils have helped me manage my joint pain naturally.",
-                avatar: "👵"
-              }
-            ].map((testimonial, idx) => (
-              <div key={idx} className="bg-gradient-to-br from-amber-50 to-orange-50 p-8 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300">
-                <div className="flex gap-1 mb-4">
-                  {[...Array(testimonial.rating)].map((_, i) => (
-                    <span key={i} className="text-yellow-500 text-xl">⭐</span>
-                  ))}
-                </div>
-                <p className="text-amber-800 mb-6 italic">"{testimonial.text}"</p>
-                <div className="flex items-center gap-3">
-                  <div className="text-4xl">{testimonial.avatar}</div>
-                  <div>
-                    <div className="font-bold text-amber-900">{testimonial.name}</div>
-                    <div className="text-sm text-amber-700">{testimonial.location}</div>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
+      <section className="py-16 px-6 bg-green-900 text-white"><div className="max-w-5xl mx-auto"><h2 className="text-3xl font-bold">Naadi Parikshan</h2><p className="mt-4">Traditional Ayurvedic pulse assessment. Consult a qualified clinician about symptoms and appropriate medical tests or treatment.</p></div></section>
+      <ContentSections kind="testimonials" title="Customer experiences" />
+      <ContentSections kind="benefits" title="Why Ayurveda" />
+      <ContentSections kind="products" title="Products" />
+      <ContentSections kind="conditions" title="Health information" />
       {/* About Section */}
       <section id="about" className="py-20 px-6 bg-gradient-to-br from-amber-900 to-orange-900 text-white">
         <div className="max-w-7xl mx-auto">
@@ -396,6 +180,8 @@ export default function Home() {
         </div>
       </section>
 
+      <ContentSections kind="company" title="About the clinic" />
+      <ContentSections kind="contact" title="Clinic information" />
       {/* Newsletter Section */}
       <section className="py-16 px-6 bg-gradient-to-r from-amber-100 to-orange-100">
         <div className="max-w-4xl mx-auto text-center">
@@ -403,17 +189,7 @@ export default function Home() {
           <p className="text-xl text-amber-800 mb-8">
             Subscribe to receive exclusive offers, Ayurvedic tips, and wellness guides
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center max-w-xl mx-auto">
-            <input 
-              type="email" 
-              placeholder="Enter your email address"
-              className="flex-1 px-6 py-4 rounded-lg border-2 border-amber-300 focus:outline-none focus:border-amber-600 text-amber-900"
-            />
-            <button className="bg-amber-900 text-white px-8 py-4 rounded-lg font-semibold hover:bg-amber-800 transition-all transform hover:scale-105 whitespace-nowrap">
-              Subscribe Now
-            </button>
-          </div>
-          <p className="text-sm text-amber-700 mt-4">🔒 We respect your privacy. Unsubscribe anytime.</p>
+          <EnquiryForm newsletter />
         </div>
       </section>
       {/* Call to Action - Book Appointment */}
@@ -513,46 +289,7 @@ export default function Home() {
             {/* Contact Form */}
             <div className="bg-gradient-to-br from-amber-50 to-orange-50 p-8 rounded-2xl border-2 border-amber-200">
               <h4 className="text-2xl font-bold text-amber-900 mb-6">Send us a Message</h4>
-              <form className="space-y-4">
-                <div>
-                  <label className="block text-amber-900 font-semibold mb-2">Your Name</label>
-                  <input 
-                    type="text" 
-                    className="w-full px-4 py-3 rounded-lg border-2 border-amber-200 focus:outline-none focus:border-amber-600"
-                    placeholder="Enter your name"
-                  />
-                </div>
-                <div>
-                  <label className="block text-amber-900 font-semibold mb-2">Email Address</label>
-                  <input 
-                    type="email" 
-                    className="w-full px-4 py-3 rounded-lg border-2 border-amber-200 focus:outline-none focus:border-amber-600"
-                    placeholder="your.email@example.com"
-                  />
-                </div>
-                <div>
-                  <label className="block text-amber-900 font-semibold mb-2">Phone Number</label>
-                  <input 
-                    type="tel" 
-                    className="w-full px-4 py-3 rounded-lg border-2 border-amber-200 focus:outline-none focus:border-amber-600"
-                    placeholder="+91 XXXXX XXXXX"
-                  />
-                </div>
-                <div>
-                  <label className="block text-amber-900 font-semibold mb-2">Message</label>
-                  <textarea 
-                    rows={4}
-                    className="w-full px-4 py-3 rounded-lg border-2 border-amber-200 focus:outline-none focus:border-amber-600"
-                    placeholder="Tell us how we can help you..."
-                  ></textarea>
-                </div>
-                <button 
-                  type="submit"
-                  className="w-full bg-amber-900 text-white px-8 py-4 rounded-lg font-semibold hover:bg-amber-800 transition-all transform hover:scale-105"
-                >
-                  Send Message
-                </button>
-              </form>
+              <EnquiryForm />
             </div>
           </div>
         </div>

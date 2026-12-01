@@ -102,7 +102,7 @@ export default function ContactPage() {
       if (response.ok) {
         setAppointmentStatus({
           type: 'success',
-          message: '✅ Appointment request received! We\'ll confirm your booking shortly via call/WhatsApp.'
+          message: '✅ Appointment enquiry received. The clinic will contact you to discuss availability.'
         });
         setAppointmentData({ name: "", phone: "", email: "", date: "", time: "", reason: "" });
       } else {
@@ -135,7 +135,7 @@ export default function ContactPage() {
         body: JSON.stringify({
           name: callbackData.name,
           phone: callbackData.phone,
-          email: 'callback@request.com',
+          email: '',
           subject: 'Callback Request',
           message: `Callback Request:\nName: ${callbackData.name}\nPhone: ${callbackData.phone}\nPreferred Time: ${callbackData.preferredTime}`
         }),
