@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Lakshmi Panchagavya Ayurvedic Clinic - Hyderabad | Naadi Diagnosis Specialist",
-  description: "Expert Ayurvedic treatment in Hyderabad. Dr. Lakshmi (MD) - Specialist in Pulse (Naadi) Diagnosis. Authentic Panchagavya remedies & treatments. 4.8★ rated clinic.",
+  title: "Lakshmi Panchagavya Ayurvedic Clinic",
+  description: "Clinic information, Ayurvedic wellness services and Panchagavya product enquiries.",
 };
 
 export default function RootLayout({
