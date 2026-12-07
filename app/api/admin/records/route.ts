@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { admin,sameOrigin,supa,safeImage } from "@/lib/server-db";
 import { kinds, type Kind } from "@/lib/cms-types";
+import { adminDirectory } from "@/lib/admin-directory";
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 function reply(error:string,status:number){return NextResponse.json({error},{status})}
 export async function GET(req:Request){try{
@@ -8,7 +9,7 @@ export async function GET(req:Request){try{
  const kind=new URL(req.url).searchParams.get("kind")||"dashboard";
  if(kind==="dashboard"){const tables=["enquiries","subscribers","cms_entries"];const rows=await Promise.all(tables.map(t=>supa("/rest/v1/"+t+"?select=id&limit=1000")));return NextResponse.json({counts:Object.fromEntries(tables.map((t,i)=>[t,rows[i].length])),recent:await supa("/rest/v1/enquiries?order=created_at.desc&limit=10")})}
  if(kind==="enquiries"||kind==="subscribers")return NextResponse.json({rows:await supa("/rest/v1/"+kind+"?order=created_at.desc&limit=200")});
- if(kind==="admins"){if(user.role!=="owner")return reply("Forbidden",403);return NextResponse.json({rows:await supa("/rest/v1/admin_users?order=created_at.desc")})}
+ if(kind==="admins"){if(user.role!=="owner")return reply("Forbidden",403);const page=Number(new URL(req.url).searchParams.get("page")||"1");if(!Number.isSafeInteger(page)||page<1||page>10000)return reply("Invalid page",400);return NextResponse.json(await adminDirectory(page),{headers:{"Cache-Control":"private, no-store"}})}
  if(!kinds.includes(kind as Kind))return reply("Unknown module",400);
  return NextResponse.json({rows:await supa("/rest/v1/cms_entries?kind=eq."+kind+"&order=sort_order.asc,created_at.desc&limit=200")});
  }catch{return reply("Data unavailable",503)}}
