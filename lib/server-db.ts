@@ -33,6 +33,19 @@ export async function limit(req:Request,scope:string,max:number){
  const bucket=createHmac("sha256",env("RATE_LIMIT_SECRET")).update(scope+":"+ip).digest("hex");
  return !!(await supa("/rest/v1/rpc/consume_rate_limit",{method:"POST",body:JSON.stringify({p_bucket:bucket,p_max:max})}));
 }
-export function sameOrigin(req:Request){const origin=req.headers.get("origin");if(!origin)return false;try{return new URL(origin).host===new URL(req.url).host}catch{return false}}
+export function sameOrigin(req: Request) {
+  const origin = req.headers.get("origin");
+  if (!origin || req.headers.get("sec-fetch-site") === "cross-site") return false;
+  try {
+    // A reverse proxy may supply an internal URL to Next.js.
+    if (origin === new URL(req.url).origin) return true;
+    const site = process.env.SITE_URL;
+    if (!site) return false;
+    const target = new URL(site);
+    return target.protocol === "https:" && origin === target.origin;
+  } catch {
+    return false;
+  }
+}
 export const emailPattern=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 export function safeImage(s:string){if(!s)return true;if(/^\/(?!\/)[a-zA-Z0-9_./-]+$/.test(s))return true;try{return new URL(s).protocol==="https:"}catch{return false}}
