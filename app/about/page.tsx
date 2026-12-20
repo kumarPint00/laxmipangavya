@@ -1,6 +1,11 @@
 import Link from "next/link";
+import {published} from "@/lib/server-db";
+import {pageMetadata} from "@/lib/seo";
+export const dynamic="force-dynamic";
+export async function generateMetadata(){return pageMetadata("/about","About | Lakshmi Panchagavya","Learn about the clinic and its wellness services.")}
 
-export default function AboutPage() {
+export default async function AboutPage() {
+ const company=(await published("company").catch(()=>[]))[0];
   return (
     <div className="min-h-screen bg-gradient-to-br from-amber-50 to-orange-50">
       {/* Header */}
@@ -30,9 +35,9 @@ export default function AboutPage() {
           <div className="inline-block bg-amber-700 px-4 py-2 rounded-full text-sm font-semibold mb-6">
             Our Story
           </div>
-          <h1 className="text-6xl font-bold mb-6">The Lakshmi Panchagavya Legacy</h1>
+          <h1 className="text-6xl font-bold mb-6">{company?.title || "The Lakshmi Panchagavya Legacy"}</h1>
           <p className="text-xl text-amber-100 max-w-3xl mx-auto">
-            Expert Ayurvedic care in Hyderabad with Dr. Lakshmi (MD) - Specialist in Pulse (Naadi) Diagnosis. Trusted by 184+ patients with 4.8★ rating.
+            {company?.description || "Learn about Lakshmi Panchagavya and its traditional Ayurvedic wellness services in Hyderabad."}
           </p>
         </div>
       </section>

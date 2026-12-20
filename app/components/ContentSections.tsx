@@ -1,0 +1,6 @@
+"use client";
+import {useEffect,useState} from "react";
+import Link from "next/link";
+import type {Entry} from "@/lib/cms-types";
+export function useContent(){const [content,setContent]=useState<Record<string,Entry[]>>({});useEffect(()=>{let active=true;fetch("/api/content").then(r=>r.ok?r.json():null).then(r=>{if(active&&r?.content)setContent(r.content)}).catch(()=>{});return()=>{active=false}},[]);return content}
+export default function ContentSections({kind,title}:{kind:string;title:string}){const content=useContent();const rows=content[kind]||[];if(!rows.length)return null;return <section className="py-16 px-6 bg-amber-50"><div className="max-w-6xl mx-auto"><h2 className="text-3xl font-bold text-amber-900 mb-8">{title}</h2><div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{rows.map(row=><article key={row.id} className="rounded-xl border border-amber-200 p-6 bg-white text-amber-950">{row.image_url&&<img src={row.image_url} alt={row.title} className="w-full h-48 object-cover rounded-lg mb-4"/>}<h3 className="font-bold text-xl">{row.title}</h3><p className="whitespace-pre-line mt-2">{row.description}</p>{kind==="products"&&<Link href="/contact" className="inline-block mt-3 underline">Enquire</Link>}</article>)}</div></div></section>}
